@@ -1,0 +1,189 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { Mail, Calendar, MapPin } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
+
+const formSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  service: z.string().min(1, "Please select a service"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+});
+
+export default function Contact() {
+  const { toast } = useToast();
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      service: "",
+      message: "",
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log(values);
+    toast({
+      title: "Message Sent!",
+      description: "Thanks for reaching out. I'll get back to you within 24 hours.",
+    });
+    form.reset();
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <section className="bg-primary py-20 text-primary-foreground">
+        <div className="container px-4 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold font-heading mb-6">Get In Touch</h1>
+          <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
+            Ready to start your project? Fill out the form below or contact me directly.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-24 container px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+          {/* Contact Form */}
+          <div className="bg-card p-8 rounded-2xl border shadow-sm">
+            <h2 className="text-2xl font-bold font-heading text-primary mb-6">Send a Message</h2>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Name</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Your Name" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input placeholder="your@email.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="service"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Service Interested In</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a service" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="website">New Website Build</SelectItem>
+                          <SelectItem value="azure">Azure Cloud Engineering</SelectItem>
+                          <SelectItem value="microsoft">Microsoft Account Management</SelectItem>
+                          <SelectItem value="other">Other Inquiry</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Project Details</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Tell me a bit about your project or requirements..." 
+                          className="min-h-[120px]"
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-white font-semibold h-12">
+                  Send Message
+                </Button>
+              </form>
+            </Form>
+          </div>
+
+          {/* Contact Info & Map */}
+          <div className="space-y-12">
+            <div>
+              <h2 className="text-2xl font-bold font-heading text-primary mb-6">Contact Information</h2>
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-muted rounded-lg text-accent">
+                    <Mail className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">Email</h3>
+                    <a href="mailto:hassan@yourdomain.ca" className="text-muted-foreground hover:text-accent transition-colors">
+                      hassan@yourdomain.ca
+                    </a>
+                  </div>
+                </div>
+                
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-muted rounded-lg text-accent">
+                    <MapPin className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">Location</h3>
+                    <p className="text-muted-foreground">Caledon, Ontario<br/>Serving the Greater Toronto Area</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                   <div className="p-3 bg-muted rounded-lg text-accent">
+                    <Calendar className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">Free Audit</h3>
+                    <p className="text-muted-foreground mb-2">Send your current setup for quick feedback.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Map Embed Placeholder */}
+            <div className="rounded-2xl overflow-hidden border h-64 bg-muted/20 relative">
+               <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d92046.88330737482!2d-79.99955745!3d43.86877055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b0e6631853b1d%3A0xe546995079a0b941!2sCaledon%2C%20ON!5e0!3m2!1sen!2sca!4v1709845345682!5m2!1sen!2sca" 
+                width="100%" 
+                height="100%" 
+                style={{border:0}} 
+                allowFullScreen={false} 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                className="grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
