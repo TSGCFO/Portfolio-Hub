@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { Linkedin } from "lucide-react";
 
 export function Footer() {
   return (
@@ -10,6 +11,17 @@ export function Footer() {
             <p className="text-muted-foreground max-w-sm mb-6">
               Empowering Ontario businesses with custom web development, Azure cloud engineering, and streamlined IT solutions.
             </p>
+            <div className="flex items-center gap-4">
+              <a 
+                href="https://linkedin.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 bg-background border rounded-full text-muted-foreground hover:text-accent hover:border-accent transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+            </div>
           </div>
           
           <div>

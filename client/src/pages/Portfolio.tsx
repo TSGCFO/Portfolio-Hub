@@ -2,6 +2,9 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, Code2, Layout, Database } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
+import talencorImg from "@assets/generated_images/professional_staffing_agency_website_mockup_on_laptop_screen.png";
+import rpmImg from "@assets/generated_images/automotive_dealership_website_inventory_mockup_on_laptop_screen.png";
+import tsgImg from "@assets/generated_images/logistics_and_fulfillment_dashboard_mockup_on_laptop_screen.png";
 
 export default function Portfolio() {
   const projects = [
@@ -13,8 +16,7 @@ export default function Portfolio() {
       result: "Clean, fast-loading site that attracts clients and candidates effectively.",
       tech: ["HTML5", "CSS3", "JavaScript", "Render Hosting"],
       tags: ["Web Development", "UI Design"],
-      icon: <Layout className="w-12 h-12 text-white" />,
-      color: "bg-blue-500"
+      image: talencorImg,
     },
     {
       id: "rpmauto",
@@ -24,8 +26,7 @@ export default function Portfolio() {
       result: "Increased engagement and easier inventory browsing for mobile users.",
       tech: ["Custom Stack", "SEO Optimization", "Mobile First"],
       tags: ["Automotive", "Inventory"],
-      icon: <Code2 className="w-12 h-12 text-white" />,
-      color: "bg-red-500"
+      image: rpmImg,
     },
     {
       id: "tsg",
@@ -35,15 +36,14 @@ export default function Portfolio() {
       result: "Professional digital footprint establishing trust with B2B partners.",
       tech: ["Responsive Design", "Performance Tuning"],
       tags: ["Logistics", "B2B"],
-      icon: <Database className="w-12 h-12 text-white" />,
-      color: "bg-emerald-500"
+      image: tsgImg,
     }
   ];
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <section className="bg-muted/30 py-20 border-b">
+      <section className="bg-muted/30 py-20 border-b border-border/50">
         <div className="container px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold font-heading text-primary mb-6">Recent Projects</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -54,7 +54,7 @@ export default function Portfolio() {
 
       {/* Projects List */}
       <section className="py-24">
-        <div className="container px-4 sm:px-6 lg:px-8 space-y-24">
+        <div className="container px-4 sm:px-6 lg:px-8 space-y-32">
           {projects.map((project, index) => (
             <motion.div 
               key={project.id}
@@ -62,20 +62,19 @@ export default function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+              className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center"
             >
               {/* Visual Side */}
               <div className={`order-1 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <div className={`aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl ${project.color} flex items-center justify-center relative group`}>
-                   {/* Placeholder for Screenshot - using abstract representation */}
-                   <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
-                   <div className="text-center p-8">
-                     <div className="mx-auto mb-4 bg-white/20 p-4 rounded-full w-fit backdrop-blur-sm">
-                        {project.icon}
-                     </div>
-                     <h3 className="text-3xl font-bold text-white mb-2">{project.title}</h3>
-                     <p className="text-white/80 font-medium">{project.url.replace('https://', '')}</p>
+                <div className="rounded-2xl overflow-hidden shadow-2xl border border-border/50 bg-muted relative group">
+                   <div className="aspect-[16/10] overflow-hidden">
+                      <img 
+                        src={project.image} 
+                        alt={project.title} 
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
                    </div>
+                   <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300" />
                 </div>
               </div>
 
@@ -83,31 +82,37 @@ export default function Portfolio() {
               <div className={`order-2 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.tags.map(tag => (
-                    <span key={tag} className="px-3 py-1 bg-accent/10 text-accent text-sm font-medium rounded-full">
+                    <span key={tag} className="px-3 py-1 bg-accent/10 text-accent text-sm font-medium rounded-full border border-accent/20">
                       {tag}
                     </span>
                   ))}
                 </div>
                 
-                <h2 className="text-3xl font-bold font-heading text-primary mb-6">{project.title}</h2>
+                <h2 className="text-3xl md:text-4xl font-bold font-heading text-primary mb-6">{project.title}</h2>
                 
-                <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
-                  <p><strong className="text-foreground block mb-1 text-base uppercase tracking-wide">The Challenge</strong> {project.description}</p>
-                  <p><strong className="text-foreground block mb-1 text-base uppercase tracking-wide">The Result</strong> {project.result}</p>
+                <div className="space-y-8 text-muted-foreground text-lg leading-relaxed mb-8">
+                  <div>
+                    <strong className="text-primary block mb-2 text-sm uppercase tracking-wider font-semibold">The Challenge</strong> 
+                    <p>{project.description}</p>
+                  </div>
+                  <div>
+                    <strong className="text-primary block mb-2 text-sm uppercase tracking-wider font-semibold">The Result</strong> 
+                    <p>{project.result}</p>
+                  </div>
                 </div>
 
-                <div className="mt-8 pt-8 border-t">
+                <div className="pt-8 border-t border-border">
                   <h4 className="font-heading font-semibold text-primary mb-4">Technologies Used</h4>
-                  <div className="flex flex-wrap gap-3 mb-8">
+                  <div className="flex flex-wrap gap-2 mb-8">
                     {project.tech.map(tech => (
-                      <span key={tech} className="px-3 py-1.5 border rounded-md text-sm text-muted-foreground">
+                      <span key={tech} className="px-3 py-1.5 bg-muted rounded-md text-sm text-foreground/70 font-mono">
                         {tech}
                       </span>
                     ))}
                   </div>
                   
                   <a href={project.url} target="_blank" rel="noopener noreferrer">
-                    <Button size="lg" className="bg-primary hover:bg-primary/90">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground h-12 px-6">
                       Visit Live Site <ExternalLink className="ml-2 h-4 w-4" />
                     </Button>
                   </a>
@@ -126,7 +131,7 @@ export default function Portfolio() {
             I can bring the same level of quality and performance to your project.
           </p>
           <Link href="/contact">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-semibold">
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-white font-semibold h-12 px-8 shadow-lg shadow-accent/20">
               Let's Discuss Your Project
             </Button>
           </Link>
