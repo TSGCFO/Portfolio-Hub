@@ -13,7 +13,7 @@ export default function About() {
            
            <div className="prose prose-lg prose-blue text-muted-foreground mb-12">
              <p className="lead text-xl text-foreground font-medium mb-6">
-               Hi, I'm Hassan Sadiq, a Caledon, Ontario-based IT freelancer specializing in custom web development and cloud solutions.
+               Hi, I'm Hassan Sadiq, a Vaughan, Ontario-based IT freelancer specializing in custom web development and cloud solutions.
              </p>
              <p className="mb-6">
                With experience building sites like talencor.com, I help small businesses get online efficiently without the bloat of generic page builders. I focus on practical, code-from-scratch approaches because they deliver better performance, reliability, and long-term value for my clients.

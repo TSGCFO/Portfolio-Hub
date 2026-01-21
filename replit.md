@@ -1,7 +1,7 @@
 # Hassan Sadiq Portfolio Website
 
 ## Overview
-A professional portfolio website for Hassan Sadiq, a Caledon, Ontario-based IT freelancer specializing in custom web development, Azure cloud engineering, and IT solutions.
+A professional portfolio website for Hassan Sadiq, a Vaughan, Ontario-based IT freelancer specializing in custom web development, Azure cloud engineering, and IT solutions.
 
 ## Project Architecture
 

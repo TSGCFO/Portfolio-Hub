@@ -29,7 +29,7 @@ export default function Home() {
             transition={{ duration: 0.6 }}
           >
             <div className="inline-block mb-4 px-3 py-1 rounded-full border border-accent/30 bg-accent/10 text-accent text-sm font-medium backdrop-blur-sm">
-              Based in Caledon, Ontario
+              Based in Vaughan, Ontario
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading tracking-tight mb-6 max-w-4xl">
               Custom Web Development & <span className="text-accent text-glow">IT Solutions</span> for Growing Businesses

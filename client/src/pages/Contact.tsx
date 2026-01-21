@@ -188,7 +188,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Location</h3>
-                    <p className="text-muted-foreground">Caledon, Ontario<br/>Serving the Greater Toronto Area</p>
+                    <p className="text-muted-foreground">Vaughan, Ontario<br/>Serving the Greater Toronto Area</p>
                   </div>
                 </div>
 
@@ -207,7 +207,7 @@ export default function Contact() {
             {/* Map Embed */}
             <div className="rounded-2xl overflow-hidden border h-64 bg-muted/20 relative">
                <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d92046.88330737482!2d-79.99955745!3d43.86877055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b0e6631853b1d%3A0xe546995079a0b941!2sCaledon%2C%20ON!5e0!3m2!1sen!2sca!4v1709845345682!5m2!1sen!2sca" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d92233.08999999999!2d-79.5401!3d43.8361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2a4936291733%3A0x5201760ad6b142ed!2sVaughan%2C%20ON!5e0!3m2!1sen!2sca!4v1709845345682!5m2!1sen!2sca" 
                 width="100%" 
                 height="100%" 
                 style={{border:0}} 

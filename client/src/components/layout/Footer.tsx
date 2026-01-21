@@ -46,7 +46,7 @@ export function Footer() {
         
         <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Hassan Sadiq. All rights reserved.</p>
-          <p className="mt-2 text-xs">Based in Caledon, Ontario.</p>
+          <p className="mt-2 text-xs">Based in Vaughan, Ontario.</p>
         </div>
       </div>
     </footer>
