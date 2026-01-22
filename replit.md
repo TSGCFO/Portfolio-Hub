@@ -52,7 +52,19 @@ A professional portfolio website for Hassan Sadiq, a Vaughan, Ontario-based IT f
 - `users` - User authentication (placeholder for future admin features)
 - `contact_submissions` - Contact form submissions with name, email, service, message, timestamp
 
-## Recent Changes (2026-01-20)
+## Recent Changes (2026-01-22)
+- Enhanced hero section with specialized tagline and value props with icons
+- Added tiered web development packages (Basic $500, Standard $1,200, Premium $2,500+)
+- Added maintenance and support plans section ($75-$150/month)
+- Added quantitative metrics to portfolio case studies (conversion rates, load times)
+- Enhanced About page with photo placeholder, "My Journey" story, and Skills badges
+- Improved Contact page with consultation booking card and multiple contact methods
+- Added "Trusted By" client logos section and trust badges to Home page
+- Implemented dynamic SEO meta tags using custom useSEO hook across all pages
+- Added email signup form in footer for lead generation
+- Integrated Resend email service for contact form notifications
+
+## Previous Changes (2026-01-20)
 - Added visual mockups for all 3 portfolio projects
 - Implemented testimonials section on home page
 - Added LinkedIn icon to footer
