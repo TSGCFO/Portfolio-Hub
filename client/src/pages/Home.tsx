@@ -1,13 +1,19 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code, Cloud, Terminal, Star, Quote } from "lucide-react";
+import { ArrowRight, Code, Cloud, Terminal, Star, Quote, MapPin, DollarSign, Shield } from "lucide-react";
 import heroBg from "@assets/generated_images/abstract_blue_tech_grid_background_with_depth.png";
 import talencorImg from "@assets/generated_images/professional_staffing_agency_website_mockup_on_laptop_screen.png";
 import rpmImg from "@assets/generated_images/automotive_dealership_website_inventory_mockup_on_laptop_screen.png";
 import tsgImg from "@assets/generated_images/logistics_and_fulfillment_dashboard_mockup_on_laptop_screen.png";
 import { motion } from "framer-motion";
+import { useSEO } from "@/hooks/use-seo";
 
 export default function Home() {
+  useSEO({
+    title: "Custom Web Development & Azure Solutions",
+    description: "Fast, bespoke websites and Azure cloud solutions for small businesses in Ontario. Local GTA support, transparent pricing, custom code built from scratch."
+  });
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
@@ -32,7 +38,7 @@ export default function Home() {
               Based in Vaughan, Ontario
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading tracking-tight mb-6 max-w-4xl">
-              Custom Web Development & <span className="text-accent text-glow">IT Solutions</span> for Growing Businesses
+              Fast, Bespoke Websites & <span className="text-accent text-glow">Azure Solutions</span> for Small Businesses in Ontario
             </h1>
           </motion.div>
           
@@ -40,10 +46,30 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg sm:text-xl text-primary-foreground/80 max-w-2xl mb-10 leading-relaxed"
+            className="text-lg sm:text-xl text-primary-foreground/80 max-w-2xl mb-8 leading-relaxed"
           >
             I build high-performance websites, handle domains/hosting, and engineer Azure workflows. No bloat, just code that drives results.
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="flex flex-wrap justify-center gap-6 sm:gap-8 mb-10"
+          >
+            <div className="flex items-center gap-2 text-sm text-primary-foreground/80">
+              <MapPin className="w-4 h-4 text-accent" />
+              <span>Local Support in GTA</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-primary-foreground/80">
+              <Code className="w-4 h-4 text-accent" />
+              <span>Custom Code Built From Scratch</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-primary-foreground/80">
+              <DollarSign className="w-4 h-4 text-accent" />
+              <span>Transparent Pricing</span>
+            </div>
+          </motion.div>
           
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -207,6 +233,62 @@ export default function Home() {
                </div>
              ))}
           </div>
+        </div>
+      </section>
+
+      {/* Client Logos Section */}
+      <section className="py-16 bg-muted/20 border-y border-border/30">
+        <div className="container px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center"
+          >
+            <h3 className="text-lg font-semibold text-muted-foreground mb-8">Trusted By Local Businesses</h3>
+            <div className="flex flex-wrap justify-center gap-4 md:gap-8">
+              {["Talencor Staffing", "RPM Auto Sales", "TSG Fulfillment"].map((client, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.1 }}
+                  className="px-6 py-3 rounded-lg border border-border/50 bg-card text-primary font-medium text-sm md:text-base"
+                >
+                  {client}
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Trust Badges Section */}
+      <section className="py-10 bg-background">
+        <div className="container px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-wrap justify-center items-center gap-6 md:gap-10"
+          >
+            {["Microsoft Partner", "Azure Certified", "Custom Code Only"].map((badge, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3, delay: i * 0.1 }}
+                className="flex items-center gap-2 text-muted-foreground text-sm"
+              >
+                <Shield className="w-4 h-4 text-accent/70" />
+                <span>{badge}</span>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </section>
 

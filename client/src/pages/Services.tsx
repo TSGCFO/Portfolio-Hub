@@ -5,10 +5,18 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
-import { Globe, Server, Shield, Cpu, Workflow } from "lucide-react";
+import { Globe, Server, Shield, Cpu, Workflow, Check } from "lucide-react";
+import { useSEO } from "@/hooks/use-seo";
 
 export default function Services() {
+  useSEO({
+    title: "Services & Pricing",
+    description: "Web development packages starting at $500, Azure engineering, Microsoft 365 management, and maintenance plans. Transparent pricing for Ontario businesses."
+  });
+
   const services = [
     {
       id: "item-1",
@@ -83,6 +91,145 @@ export default function Services() {
                 </AccordionItem>
               ))}
             </Accordion>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 bg-muted/30">
+        <div className="container px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4 text-primary">Web Development Packages</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Choose the package that best fits your project needs and budget.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <Card className="relative" data-testid="card-package-basic">
+              <CardHeader className="text-center pb-4">
+                <CardTitle className="text-xl font-heading">Basic Package</CardTitle>
+                <div className="mt-4">
+                  <span className="text-4xl font-bold text-primary">$500</span>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {["Up to 3 pages", "Mobile responsive", "Basic SEO setup", "Contact form", "1 revision round"].map((feature, index) => (
+                    <li key={index} className="flex items-center gap-3 text-muted-foreground">
+                      <Check className="w-5 h-5 text-accent shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/contact">
+                  <Button className="w-full mt-6" variant="outline">Get Started</Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="relative border-accent border-2 shadow-lg scale-105" data-testid="card-package-standard">
+              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2">Most Popular</Badge>
+              <CardHeader className="text-center pb-4">
+                <CardTitle className="text-xl font-heading">Standard Package</CardTitle>
+                <div className="mt-4">
+                  <span className="text-4xl font-bold text-primary">$1,200</span>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {["Up to 7 pages", "Mobile responsive", "Advanced SEO optimization", "Contact form with email integration", "Blog setup", "3 revision rounds", "1 month support"].map((feature, index) => (
+                    <li key={index} className="flex items-center gap-3 text-muted-foreground">
+                      <Check className="w-5 h-5 text-accent shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/contact">
+                  <Button className="w-full mt-6">Get Started</Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="relative" data-testid="card-package-premium">
+              <CardHeader className="text-center pb-4">
+                <CardTitle className="text-xl font-heading">Premium Package</CardTitle>
+                <div className="mt-4">
+                  <span className="text-4xl font-bold text-primary">$2,500+</span>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {["Unlimited pages", "Custom design", "Full SEO suite", "E-commerce ready", "CMS integration", "Priority support", "3 months support"].map((feature, index) => (
+                    <li key={index} className="flex items-center gap-3 text-muted-foreground">
+                      <Check className="w-5 h-5 text-accent shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/contact">
+                  <Button className="w-full mt-6" variant="outline">Get Started</Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24">
+        <div className="container px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4 text-primary">Maintenance & Support Plans</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              Keep your website secure, up-to-date, and running smoothly with ongoing support.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card data-testid="card-support-basic">
+              <CardHeader className="text-center pb-4">
+                <CardTitle className="text-xl font-heading">Basic Support</CardTitle>
+                <div className="mt-4">
+                  <span className="text-4xl font-bold text-primary">$75</span>
+                  <span className="text-muted-foreground">/month</span>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {["Monthly backups", "Security updates", "Email support"].map((feature, index) => (
+                    <li key={index} className="flex items-center gap-3 text-muted-foreground">
+                      <Check className="w-5 h-5 text-accent shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/contact">
+                  <Button className="w-full mt-6" variant="outline">Subscribe</Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="border-accent border-2" data-testid="card-support-pro">
+              <CardHeader className="text-center pb-4">
+                <CardTitle className="text-xl font-heading">Pro Support</CardTitle>
+                <div className="mt-4">
+                  <span className="text-4xl font-bold text-primary">$150</span>
+                  <span className="text-muted-foreground">/month</span>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {["Weekly backups", "Security monitoring", "Priority email support", "2 hours of updates/changes"].map((feature, index) => (
+                    <li key={index} className="flex items-center gap-3 text-muted-foreground">
+                      <Check className="w-5 h-5 text-accent shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/contact">
+                  <Button className="w-full mt-6">Subscribe</Button>
+                </Link>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>

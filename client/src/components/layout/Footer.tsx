@@ -1,7 +1,25 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Linkedin } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 export function Footer() {
+  const [email, setEmail] = useState("");
+  const { toast } = useToast();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      toast({
+        title: "Successfully subscribed!",
+        description: "Thank you for subscribing to our newsletter.",
+      });
+      setEmail("");
+    }
+  };
+
   return (
     <footer className="border-t bg-muted/30">
       <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
@@ -41,6 +59,34 @@ export function Footer() {
               <li><a href="#" className="hover:text-accent transition-colors">Privacy Policy</a></li>
               <li><a href="#" className="hover:text-accent transition-colors">Terms of Service</a></li>
             </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 p-6 rounded-lg bg-primary text-primary-foreground">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="md:flex-1">
+              <h4 className="font-heading font-semibold text-lg">Get Free Tips</h4>
+              <p className="text-sm opacity-90">Subscribe for web development tips and Azure best practices.</p>
+            </div>
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 md:flex-1 md:justify-end">
+              <Input
+                type="email"
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="rounded-md bg-primary-foreground text-primary placeholder:text-primary/60 border-0"
+                data-testid="input-newsletter-email"
+              />
+              <Button 
+                type="submit" 
+                variant="secondary"
+                className="whitespace-nowrap"
+                data-testid="button-newsletter-subscribe"
+              >
+                Subscribe
+              </Button>
+            </form>
           </div>
         </div>
         

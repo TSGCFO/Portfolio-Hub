@@ -2,13 +2,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Mail, Calendar, MapPin } from "lucide-react";
+import { Mail, Calendar, MapPin, Clock, Phone, Linkedin } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
+import { useSEO } from "@/hooks/use-seo";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -20,6 +21,11 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export default function Contact() {
+  useSEO({
+    title: "Contact - Get a Free Quote",
+    description: "Ready to start your project? Contact Hassan Sadiq for a free consultation. Web development, Azure engineering, and IT solutions in the Greater Toronto Area."
+  });
+
   const { toast } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -125,9 +131,12 @@ export default function Contact() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="website">New Website Build</SelectItem>
+                          <SelectItem value="basic-website">Basic Website Package ($500)</SelectItem>
+                          <SelectItem value="standard-website">Standard Website Package ($1,200)</SelectItem>
+                          <SelectItem value="premium-website">Premium Website Package ($2,500+)</SelectItem>
                           <SelectItem value="azure">Azure Cloud Engineering</SelectItem>
-                          <SelectItem value="microsoft">Microsoft Account Management</SelectItem>
+                          <SelectItem value="microsoft365">Microsoft 365 Management</SelectItem>
+                          <SelectItem value="maintenance">Maintenance Plan</SelectItem>
                           <SelectItem value="other">Other Inquiry</SelectItem>
                         </SelectContent>
                       </Select>
@@ -163,6 +172,28 @@ export default function Contact() {
                 </Button>
               </form>
             </Form>
+
+            {/* Book Free Consultation Card */}
+            <div className="mt-8 p-6 bg-accent/5 rounded-2xl border-2 border-accent">
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-accent/10 rounded-lg text-accent">
+                  <Clock className="w-6 h-6" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold font-heading text-foreground mb-2">Prefer to Talk First?</h3>
+                  <p className="text-muted-foreground mb-4">Book a free 15-minute consultation to discuss your needs.</p>
+                  <Button 
+                    asChild
+                    className="bg-accent hover:bg-accent/90 text-white font-semibold"
+                    data-testid="button-book-consultation"
+                  >
+                    <a href="#" target="_blank" rel="noopener noreferrer">
+                      Book Free Consultation
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Contact Info & Map */}
@@ -197,8 +228,30 @@ export default function Contact() {
                     <Calendar className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-foreground">Free Audit</h3>
-                    <p className="text-muted-foreground mb-2">Send your current setup for quick feedback.</p>
+                    <h3 className="font-semibold text-foreground">Free Consultation</h3>
+                    <p className="text-muted-foreground mb-2">Book a free call to discuss your project needs.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-muted rounded-lg text-accent">
+                    <Linkedin className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">LinkedIn</h3>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors">
+                      Connect on LinkedIn
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-muted rounded-lg text-accent">
+                    <Phone className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">Phone / WhatsApp</h3>
+                    <p className="text-muted-foreground">Available on request</p>
                   </div>
                 </div>
               </div>
